@@ -1,0 +1,4 @@
+# Drop hero images here (see lib/core/constants/app_assets.dart for filenames):
+#   welcome_hero.jpg, splash_hero.jpg,
+#   intro_stays.jpg, intro_celebrations.jpg, intro_trusted.jpg
+# Until added, screens render a brand gradient fallback.

@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    prefer_relative_imports: true
+    sort_child_properties_last: true
+
+analyzer:
+  errors:
+    # Treat unused imports as warnings, not blockers during early dev.
+    unused_import: warning

@@ -1,0 +1,36 @@
+name: roomie
+description: "StayX — stays & celebrations, all in one place. Browse stays, halls and event spaces and connect with hosts directly."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Routing (URL-based, works for web + mobile)
+  go_router: ^14.2.0
+
+  # Typography
+  google_fonts: ^6.2.1
+
+  # Local persistence (onboarding-seen flag, etc.)
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Hero images are optional — screens fall back to a brand gradient when a
+  # file is missing, so the app runs before real assets are added.
+  assets:
+    - assets/images/
