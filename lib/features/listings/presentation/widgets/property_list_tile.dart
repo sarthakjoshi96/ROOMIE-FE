@@ -4,9 +4,9 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/utils/formatters.dart';
 import '../../models/listing.dart';
 import 'listing_image.dart';
+import 'price_text.dart';
 import 'rating_label.dart';
 import 'wishlist_button.dart';
 
@@ -80,20 +80,7 @@ class PropertyListTile extends StatelessWidget {
                   const SizedBox(height: AppDimensions.spaceXs),
                   Row(
                     children: <Widget>[
-                      Text.rich(
-                        TextSpan(
-                          text: formatPrice(listing.pricePerNight),
-                          style: AppTextStyles.titleMedium
-                              .copyWith(color: AppColors.textPrimary),
-                          children: <InlineSpan>[
-                            TextSpan(
-                              text: ' ${AppStrings.perNight}',
-                              style: AppTextStyles.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
+                      Expanded(child: PriceText(listing)),
                       _RoundIconButton(
                         icon: Icons.call_rounded,
                         onTap: onCall ?? onTap,

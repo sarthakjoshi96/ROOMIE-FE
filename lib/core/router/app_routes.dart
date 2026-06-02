@@ -13,4 +13,5 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String results = '/results';
   static const String property = '/property';
+  static const String host = '/host';
 }

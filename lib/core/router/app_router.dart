@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/create_profile_screen.dart';
 import '../../features/auth/presentation/otp_verification_screen.dart';
 import '../../features/auth/presentation/phone_input_screen.dart';
+import '../../features/host/presentation/host_onboarding_screen.dart';
 import '../../features/listings/models/listing.dart';
 import '../../features/listings/presentation/property_details_screen.dart';
 import '../../features/listings/presentation/search_results_screen.dart';
@@ -63,6 +64,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.property,
         builder: (context, state) =>
             PropertyDetailsScreen(listing: state.extra as Listing),
+      ),
+      GoRoute(
+        path: AppRoutes.host,
+        builder: (context, state) => const HostOnboardingScreen(),
       ),
     ],
   );

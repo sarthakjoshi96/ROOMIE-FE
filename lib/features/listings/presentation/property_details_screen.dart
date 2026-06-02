@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/primary_button.dart';
+import '../data/listing_repository.dart';
 import '../models/listing.dart';
 import 'widgets/listing_image.dart';
+import 'widgets/property_card.dart';
 import 'widgets/rating_label.dart';
 import 'widgets/wishlist_button.dart';
 
-/// Full property detail: hero, key features, description, highlights and the
-/// Call / Message / Review action bar.
-class PropertyDetailsScreen extends StatelessWidget {
+/// Full property/venue detail: hero, key features, description, highlights,
+/// similar listings and the Call / Message / Review action bar.
+class PropertyDetailsScreen extends ConsumerWidget {
   const PropertyDetailsScreen({super.key, required this.listing});
 
   final Listing listing;
@@ -25,7 +30,11 @@ class PropertyDetailsScreen extends StatelessWidget {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool isParty = listing.category == ListingCategory.party;
+    final List<Listing> similar =
+        ref.watch(listingRepositoryProvider).similarTo(listing);
+
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.zero,
@@ -41,16 +50,21 @@ class PropertyDetailsScreen extends StatelessWidget {
                 const SizedBox(height: AppDimensions.spaceXxs),
                 Text(listing.location, style: AppTextStyles.bodyLarge),
                 const SizedBox(height: AppDimensions.spaceSm),
-                Row(
+                Wrap(
+                  spacing: AppDimensions.spaceMd,
+                  runSpacing: AppDimensions.spaceXs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: <Widget>[
                     RatingLabel(
                       rating: listing.rating,
                       reviewCount: listing.reviewCount,
                     ),
-                    if (listing.isVerified) ...<Widget>[
-                      const SizedBox(width: AppDimensions.spaceMd),
-                      const _VerifiedBadge(),
-                    ],
+                    if (listing.isVerified)
+                      _VerifiedBadge(
+                        label: isParty
+                            ? AppStrings.verifiedVenue
+                            : AppStrings.verifiedProperty,
+                      ),
                   ],
                 ),
                 const SizedBox(height: AppDimensions.spaceLg),
@@ -58,7 +72,10 @@ class PropertyDetailsScreen extends StatelessWidget {
                 const SizedBox(height: AppDimensions.spaceLg),
                 const Divider(color: AppColors.cardBorder, height: 1),
                 const SizedBox(height: AppDimensions.spaceMd),
-                Text(AppStrings.aboutProperty, style: AppTextStyles.titleLarge),
+                Text(
+                  isParty ? AppStrings.aboutVenue : AppStrings.aboutProperty,
+                  style: AppTextStyles.titleLarge,
+                ),
                 const SizedBox(height: AppDimensions.spaceXs),
                 Text(listing.description, style: AppTextStyles.bodyLarge),
                 const SizedBox(height: AppDimensions.spaceLg),
@@ -68,10 +85,18 @@ class PropertyDetailsScreen extends StatelessWidget {
                   highlights: listing.highlights,
                   preview: _highlightsPreview,
                 ),
-                const SizedBox(height: AppDimensions.spaceXl),
               ],
             ),
           ),
+          if (similar.isNotEmpty)
+            _SimilarSection(
+              title: isParty
+                  ? AppStrings.similarVenues
+                  : AppStrings.similarStays,
+              listings: similar,
+              isParty: isParty,
+            ),
+          const SizedBox(height: AppDimensions.spaceXl),
         ],
       ),
       bottomNavigationBar: _ActionBar(
@@ -140,7 +165,9 @@ class _CircleButton extends StatelessWidget {
 }
 
 class _VerifiedBadge extends StatelessWidget {
-  const _VerifiedBadge();
+  const _VerifiedBadge({required this.label});
+
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +184,7 @@ class _VerifiedBadge extends StatelessWidget {
               size: 16, color: AppColors.success),
           const SizedBox(width: 4),
           Text(
-            AppStrings.verifiedProperty,
+            label,
             style: AppTextStyles.bodySmall.copyWith(
               color: AppColors.success,
               fontWeight: FontWeight.w600,
@@ -231,10 +258,57 @@ class _Highlights extends StatelessWidget {
             ],
           ),
         if (extra > 0)
-          Text(
-            '+$extra ${AppStrings.moreSuffix}',
-            style: AppTextStyles.link,
+          Text('+$extra ${AppStrings.moreSuffix}', style: AppTextStyles.link),
+      ],
+    );
+  }
+}
+
+class _SimilarSection extends StatelessWidget {
+  const _SimilarSection({
+    required this.title,
+    required this.listings,
+    required this.isParty,
+  });
+
+  final String title;
+  final List<Listing> listings;
+  final bool isParty;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const SizedBox(height: AppDimensions.spaceLg),
+        Padding(
+          padding: AppDimensions.screenPadding,
+          child: Text(title, style: AppTextStyles.titleLarge),
+        ),
+        const SizedBox(height: AppDimensions.spaceSm),
+        SizedBox(
+          height: 224,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: AppDimensions.screenPadding,
+            itemCount: listings.length,
+            separatorBuilder: (_, __) =>
+                const SizedBox(width: AppDimensions.spaceMd),
+            itemBuilder: (_, int i) => PropertyCard(
+              listing: listings[i],
+              onTap: () =>
+                  context.push(AppRoutes.property, extra: listings[i]),
+            ),
           ),
+        ),
+        const SizedBox(height: AppDimensions.spaceMd),
+        Padding(
+          padding: AppDimensions.screenPadding,
+          child: PrimaryButton(
+            label: isParty ? AppStrings.viewAllVenues : AppStrings.viewAll,
+            onPressed: () => context.push(AppRoutes.results, extra: title),
+          ),
+        ),
       ],
     );
   }

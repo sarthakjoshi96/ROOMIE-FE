@@ -8,37 +8,31 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/providers/main_tab_provider.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../listings/application/listing_category_provider.dart';
 import '../../listings/data/listing_repository.dart';
 import '../../listings/models/destination.dart';
 import '../../listings/models/listing.dart';
+import '../../listings/presentation/widgets/category_card.dart';
 import '../../listings/presentation/widgets/destination_card.dart';
 import '../../listings/presentation/widgets/property_card.dart';
 
-/// Home tab — the Stays / Party Venues browse surface.
-class HomeScreen extends ConsumerStatefulWidget {
+/// Home tab — the Stays / Party Venues browse surface. The selected category is
+/// shared via [listingCategoryProvider] so Search and Results stay in sync.
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  ListingCategory _category = ListingCategory.stay;
-
-  void _openSearchTab() =>
-      ref.read(mainTabIndexProvider.notifier).state = 1;
-
-  void _openResults(String label) =>
-      context.push(AppRoutes.results, extra: label);
-
-  void _openProperty(Listing listing) =>
-      context.push(AppRoutes.property, extra: listing);
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final ListingRepository repo = ref.watch(listingRepositoryProvider);
-    final List<Destination> destinations = repo.popularDestinations();
-    final List<Listing> recommended = repo.search(category: _category);
+    final ListingCategory category = ref.watch(listingCategoryProvider);
+    final bool isParty = category == ListingCategory.party;
+    final List<Listing> listings = repo.search(category: category);
+
+    void openSearch() => ref.read(mainTabIndexProvider.notifier).state = 1;
+    void openResults(String label) =>
+        context.push(AppRoutes.results, extra: label);
+    void openProperty(Listing l) =>
+        context.push(AppRoutes.property, extra: l);
 
     return Scaffold(
       body: SafeArea(
@@ -55,50 +49,65 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             Padding(
               padding: AppDimensions.screenPadding,
               child: _CategoryToggle(
-                value: _category,
+                value: category,
                 onChanged: (ListingCategory c) =>
-                    setState(() => _category = c),
+                    ref.read(listingCategoryProvider.notifier).state = c,
               ),
             ),
             const SizedBox(height: AppDimensions.spaceMd),
             Padding(
               padding: AppDimensions.screenPadding,
-              child: _HomeSearchBar(onTap: _openSearchTab),
+              child: _HomeSearchBar(
+                hint: isParty
+                    ? AppStrings.homeSearchHintVenues
+                    : AppStrings.homeSearchHint,
+                onTap: openSearch,
+              ),
             ),
             const SizedBox(height: AppDimensions.spaceMd),
             Padding(
               padding: AppDimensions.screenPadding,
-              child: _QuickFilters(onTap: _openSearchTab),
+              child: _QuickFilters(onTap: openSearch),
             ),
             const SizedBox(height: AppDimensions.spaceLg),
             Padding(
               padding: AppDimensions.screenPadding,
               child: _SectionHeader(
-                title: AppStrings.popularDestinations,
-                onViewAll: () => _openResults(AppStrings.popularDestinations),
+                title: isParty
+                    ? AppStrings.popularCategories
+                    : AppStrings.popularDestinations,
+                onViewAll: () => openResults(
+                  isParty
+                      ? AppStrings.popularCategories
+                      : AppStrings.popularDestinations,
+                ),
               ),
             ),
             const SizedBox(height: AppDimensions.spaceSm),
             SizedBox(
               height: 174,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: AppDimensions.screenPadding,
-                itemCount: destinations.length,
-                separatorBuilder: (_, __) =>
-                    const SizedBox(width: AppDimensions.spaceSm),
-                itemBuilder: (_, int i) => DestinationCard(
-                  destination: destinations[i],
-                  onTap: () => _openResults(destinations[i].name),
-                ),
-              ),
+              child: isParty
+                  ? _CategoryCarousel(
+                      categories: repo.partyCategories(),
+                      onTap: openResults,
+                    )
+                  : _DestinationCarousel(
+                      destinations: repo.popularDestinations(),
+                      onTap: openResults,
+                    ),
             ),
             const SizedBox(height: AppDimensions.spaceLg),
             Padding(
               padding: AppDimensions.screenPadding,
               child: _SectionHeader(
-                title: AppStrings.recommendedForYou,
-                onViewAll: () => _openResults(AppStrings.recommendedForYou),
+                title: isParty
+                    ? AppStrings.popularVenues
+                    : AppStrings.recommendedForYou,
+                onViewAll: () => openResults(
+                  isParty
+                      ? AppStrings.popularVenues
+                      : AppStrings.recommendedForYou,
+                ),
               ),
             ),
             const SizedBox(height: AppDimensions.spaceSm),
@@ -107,17 +116,59 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: AppDimensions.screenPadding,
-                itemCount: recommended.length,
+                itemCount: listings.length,
                 separatorBuilder: (_, __) =>
                     const SizedBox(width: AppDimensions.spaceMd),
                 itemBuilder: (_, int i) => PropertyCard(
-                  listing: recommended[i],
-                  onTap: () => _openProperty(recommended[i]),
+                  listing: listings[i],
+                  onTap: () => openProperty(listings[i]),
                 ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _DestinationCarousel extends StatelessWidget {
+  const _DestinationCarousel({required this.destinations, required this.onTap});
+
+  final List<Destination> destinations;
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      scrollDirection: Axis.horizontal,
+      padding: AppDimensions.screenPadding,
+      itemCount: destinations.length,
+      separatorBuilder: (_, __) => const SizedBox(width: AppDimensions.spaceSm),
+      itemBuilder: (_, int i) => DestinationCard(
+        destination: destinations[i],
+        onTap: () => onTap(destinations[i].name),
+      ),
+    );
+  }
+}
+
+class _CategoryCarousel extends StatelessWidget {
+  const _CategoryCarousel({required this.categories, required this.onTap});
+
+  final List<String> categories;
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      scrollDirection: Axis.horizontal,
+      padding: AppDimensions.screenPadding,
+      itemCount: categories.length,
+      separatorBuilder: (_, __) => const SizedBox(width: AppDimensions.spaceSm),
+      itemBuilder: (_, int i) => CategoryCard(
+        label: categories[i],
+        onTap: () => onTap(categories[i]),
       ),
     );
   }
@@ -138,9 +189,16 @@ class _HomeHeader extends StatelessWidget {
             children: <Widget>[
               Text(
                 '${AppStrings.greetingPrefix}${AppStrings.greetingFallbackName} 👋',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.titleLarge,
               ),
-              Text(AppStrings.greetingSubtitle, style: AppTextStyles.bodySmall),
+              Text(
+                AppStrings.greetingSubtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.bodySmall,
+              ),
             ],
           ),
         ),
@@ -220,8 +278,9 @@ class _CategoryToggle extends StatelessWidget {
 }
 
 class _HomeSearchBar extends StatelessWidget {
-  const _HomeSearchBar({required this.onTap});
+  const _HomeSearchBar({required this.hint, required this.onTap});
 
+  final String hint;
   final VoidCallback onTap;
 
   @override
@@ -242,7 +301,14 @@ class _HomeSearchBar extends StatelessWidget {
           children: <Widget>[
             const Icon(Icons.search_rounded, color: AppColors.textSecondary),
             const SizedBox(width: AppDimensions.spaceSm),
-            Text(AppStrings.homeSearchHint, style: AppTextStyles.bodyLarge),
+            Expanded(
+              child: Text(
+                hint,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.bodyLarge,
+              ),
+            ),
           ],
         ),
       ),
@@ -301,7 +367,15 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Expanded(child: Text(title, style: AppTextStyles.titleLarge)),
+        Expanded(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.titleLarge,
+          ),
+        ),
+        const SizedBox(width: AppDimensions.spaceSm),
         GestureDetector(
           onTap: onViewAll,
           behavior: HitTestBehavior.opaque,

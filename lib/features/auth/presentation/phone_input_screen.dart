@@ -29,6 +29,9 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
   void initState() {
     super.initState();
     _focusNode.addListener(_rebuild);
+    // Rebuild on every keystroke so [_isValid] re-evaluates and the Continue
+    // button enables the moment the 10th digit is typed.
+    _controller.addListener(_rebuild);
   }
 
   void _rebuild() => setState(() {});
@@ -37,6 +40,7 @@ class _PhoneInputScreenState extends ConsumerState<PhoneInputScreen> {
   void dispose() {
     _focusNode.removeListener(_rebuild);
     _focusNode.dispose();
+    _controller.removeListener(_rebuild);
     _controller.dispose();
     super.dispose();
   }

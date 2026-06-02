@@ -13,10 +13,12 @@ abstract final class AppStrings {
   static const String brandAccent = 'X';
 
   // ── Welcome screen ─────────────────────────────────────────────────────────
-  static const String welcomeTagline = 'Stays & Celebrations.\nAll in one place.';
+  static const String welcomeTagline =
+      'Stays & Celebrations.\nAll in one place.';
   static const String getStarted = 'Get Started';
   static const String loginSignup = 'Login / Sign Up';
-  static const String trustedFooter = 'Trusted by thousands of hosts and guests';
+  static const String trustedFooter =
+      'Trusted by thousands of hosts and guests';
 
   // ── Splash screen ──────────────────────────────────────────────────────────
   static const String splashTagline = 'Stay. Celebrate. Belong.';
@@ -91,12 +93,13 @@ abstract final class AppStrings {
 
   // ── Home (placeholder) ─────────────────────────────────────────────────────
   static const String homePlaceholderTitle = "You're in 🎉";
-  static const String homePlaceholderSubtitle = 'Home & listings — coming next.';
+  static const String homePlaceholderSubtitle =
+      'Home & listings — coming next.';
 
   // ── Bottom navigation ──────────────────────────────────────────────────────
   static const String navHome = 'Home';
   static const String navSearch = 'Search';
-  static const String navInbox = 'Inbox';
+  static const String navMessages = 'Messages';
   static const String navWishlist = 'Wishlist';
   static const String navProfile = 'Profile';
 
@@ -107,6 +110,9 @@ abstract final class AppStrings {
   static const String tabStays = 'Stays (BNB)';
   static const String tabPartyVenues = 'Party Venues';
   static const String homeSearchHint = 'Search city, property or locality';
+  static const String homeSearchHintVenues = 'Search venues, city or locality';
+  static const String popularCategories = 'Popular Categories';
+  static const String popularVenues = 'Popular Venues';
   static const String quickNearMe = 'Near me';
   static const String quickDates = 'Dates';
   static const String quickGuests = 'Guests';
@@ -119,16 +125,52 @@ abstract final class AppStrings {
   // ── Search ─────────────────────────────────────────────────────────────────
   static const String searchTitle = 'Where are you going?';
   static const String locationLabel = 'Location';
+  static const String locationHint = 'Enter city or locality';
   static const String checkInOutLabel = 'Check-in – Check-out';
   static const String guestsLabel = 'Guests';
   static const String searchStays = 'Search Stays';
   static const String popularSearches = 'Popular Searches';
   static const List<String> popularSearchTerms = <String>[
-    'Goa', 'Pondicherry', 'Manali', 'Udaipur',
+    'Goa',
+    'Pondicherry',
+    'Manali',
+    'Udaipur',
+  ];
+
+  // ── Search (party venues) ────────────────────────────────────────────────────
+  static const String searchTitleVenues = 'Where is your event?';
+  static const String eventDateLabel = 'Event Date';
+  static const String eventDateHint = 'Select event date';
+  static const String eventTypeLabel = 'Event Type';
+  static const String eventTypeHint = 'Select event type';
+  static const String guestsExpectedLabel = 'Guests (Expected)';
+  static const String guestsExpectedHint = 'Select expected guests';
+  static const String searchVenues = 'Search Venues';
+  static const List<String> eventTypes = <String>[
+    'Wedding',
+    'Birthday',
+    'Corporate',
+    'Social Events',
+  ];
+  static const List<String> guestRanges = <String>[
+    '50 – 100 Guests',
+    '100 – 150 Guests',
+    '150 – 200 Guests',
+    '200 – 300 Guests',
+    '300 – 500 Guests',
+    '500+ Guests',
+  ];
+  static const List<String> popularVenueSearchTerms = <String>[
+    'Mumbai',
+    'Pune',
+    'Delhi',
+    'Bangalore',
   ];
 
   // ── Results (Available Properties) ───────────────────────────────────────────
   static const String resultsTitle = 'Available Properties';
+  static const String venuesAvailableSuffix = 'venues available';
+  static const String staysAvailableSuffix = 'stays available';
   static const String filtersButton = 'Filters';
   static const String mapComingSoon = 'Map view — integration coming soon';
   static const String listView = 'List';
@@ -139,12 +181,203 @@ abstract final class AppStrings {
 
   // ── Property details ─────────────────────────────────────────────────────────
   static const String verifiedProperty = 'Verified Property';
+  static const String verifiedVenue = 'Verified Venue';
   static const String aboutProperty = 'About this property';
+  static const String aboutVenue = 'About this venue';
   static const String highlights = 'Highlights';
+  static const String similarStays = 'Similar Stays';
+  static const String similarVenues = 'Similar Venues';
+  static const String viewAllVenues = 'View All Venues';
   static const String moreSuffix = 'more';
   static const String call = 'Call';
   static const String message = 'Message';
   static const String review = 'Review';
+
+  // ── Messages ─────────────────────────────────────────────────────────────────
+  static const String messagesTitle = 'Messages';
+  static const String filterAll = 'All';
+  static const String filterFavourites = 'FAVOURITES';
+  static const String filterMute = 'MUTE';
+  static const String messagesEmptyTitle = "You don't have any messages";
+  static const String messagesEmptySubtitle =
+      'When you receive a new message,\nit will appear here.';
+
+  // ── Saved / Wishlist ──────────────────────────────────────────────────────────
+  static const String savedPropertiesTitle = 'Saved Properties';
+  static const String viewSavedProperties = 'View Saved Properties';
+
+  // ── Profile ──────────────────────────────────────────────────────────────────
+  static const String profileHeading = 'Profile';
+  static const String guestRole = 'Guest';
+  static const String hostRole = 'Host';
+  static const String profilePlaceholderName = 'Guest User';
+  static const String myReviews = 'My Reviews';
+  static const String myReviewsSubtitle =
+      "Review the property you've searched for";
+  static const String becomeHost = 'Become a host';
+  static const String switchToHost = 'Switch to host';
+  static const String hostSubtitle =
+      "It's easy to start hosting and earn extra income.";
+  static const String logOut = 'Log out';
+  static const String getHelp = 'Get help';
+
+  // ── Filters ──────────────────────────────────────────────────────────────────
+  static const String filtersTitle = 'Filters';
+  static const String priceRange = 'Price range';
+  static const String priceRangeSubtitle = 'Trip price, includes all fees';
+  static const String minimum = 'Minimum';
+  static const String maximum = 'Maximum';
+  static const String roomsAndBeds = 'Rooms and beds';
+  static const String bedrooms = 'Bedrooms';
+  static const String beds = 'Beds';
+  static const String bathrooms = 'Bathrooms';
+  static const String anyLabel = 'Any';
+  static const String popular = 'Popular';
+  static const String moreLabel = 'more';
+  static const String propertyType = 'Property type';
+  static const String primaryFilter = 'Primary Filter';
+  static const String clearAll = 'Clear all';
+  static const String showLabel = 'Show';
+  static const String placesLabel = 'places';
+
+  // ── Host onboarding ──────────────────────────────────────────────────────────
+  static const String hostSaveExit = 'Save & exit';
+  static const String hostQuestions = 'Questions?';
+  static const String hostBack = 'Back';
+  static const String hostNext = 'Next';
+  static const String hostGetStarted = 'Get started';
+  static const String hostFinish = 'Done';
+
+  static const String hostChooseTitle = 'What would you like to host?';
+  static const String hostRoomStay = 'Room Stay';
+  static const String hostRoomStaySubtitle = 'Stays / BNB';
+  static const String hostPartyVenue = 'Party Venue';
+  static const String hostPartyVenueSubtitle = 'Venues / Party';
+
+  static const String hostOverviewTitlePrefix = "It's easy to get started on ";
+  static const String hostOverviewStep1Title = 'Tell us about your place';
+  static const String hostOverviewStep1Body =
+      'Share some basic info, like where it is and how many guests can stay.';
+  static const String hostOverviewStep2Title = 'Make it stand out';
+  static const String hostOverviewStep2Body =
+      "Add 5 or more photos plus a title and description — we'll help you out.";
+  static const String hostOverviewStep3Title = 'Finish up and publish';
+  static const String hostOverviewStep3Body =
+      'Choose a starting price, verify a few details, then publish your listing.';
+
+  static const String hostStepLabel = 'Step 1';
+  static const String hostTellUsTitle = 'Tell us about\nyour place';
+  static const String hostTellUsBody =
+      "In this step, we'll ask which type of property you have and whether "
+      'guests book the entire place or a room. Then tell us the location and '
+      'how many guests can stay.';
+
+  static const String hostDescribeTitle =
+      'Which of these best\ndescribes your place?';
+
+  static const String hostPublish = 'Publish Listing';
+  static const String hostGoToDashboard = 'Go to Dashboard';
+
+  // House rules / guest type
+  static const String hostHouseRulesTitle =
+      'What type of place will guests have?';
+  static const String hostEntirePlace = 'An entire place';
+  static const String hostEntirePlaceSub =
+      'Guests have the whole place to themselves';
+  static const String hostRoom = 'A room';
+  static const String hostRoomSub =
+      'Guests have their own room in a home or a hotel';
+  static const String hostShared = 'A shared room or shared space';
+  static const String hostSharedSub =
+      'Guests sleep in a room or common area that may be shared with others';
+
+  // Address
+  static const String hostAddressTitle = 'Confirm your address';
+  static const String hostAddressSubtitle =
+      'Let guests know where your place is located';
+  static const String hostStreet = 'Street address';
+  static const String hostStreetHint = 'House / Building / Street';
+  static const String hostArea = 'Area / Locality';
+  static const String hostAreaHint = 'Your area or locality';
+  static const String hostCity = 'City';
+  static const String hostCityHint = 'Select city';
+  static const String hostState = 'State';
+  static const String hostStateHint = 'Select state';
+  static const String hostPincode = 'Pincode';
+  static const String hostPincodeHint = 'Enter pincode';
+  static const String hostCountry = 'Country';
+  static const String hostCountryValue = 'India';
+  static const String hostMapHint = 'Drag the map to set the exact location';
+
+  // Basics
+  static const String hostBasicsTitle = 'Share some basics about your place';
+  static const String hostBasicsSubtitle =
+      "You'll add more details later, now a few basics.";
+  static const String hostGuests = 'Guests';
+  static const String hostBedrooms = 'Bedrooms';
+  static const String hostBeds = 'Beds';
+  static const String hostBathrooms = 'Bathrooms';
+  static const String hostWashrooms = 'Washrooms';
+
+  // Make it stand out
+  static const String hostStandOutLabel = 'Step 2';
+  static const String hostStandOutTitle = 'Make your place\nstand out';
+  static const String hostStandOutBody =
+      "In this step, you'll add some of the amenities your place offers, plus "
+      "5 or more photos. Then you'll create a title and description.";
+
+  // Photos
+  static const String hostPhotosTitle = 'Tell us about this look?';
+  static const String hostPhotosSubtitle = 'Add at least 5 photos';
+
+  // Title
+  static const String hostTitleTitle = "Now, let's give your\nplace a title";
+  static const String hostTitleSubtitle =
+      'Short titles work best. You can change it later anytime.';
+  static const String hostTitleHint = 'Ex: Ocean View Villa';
+
+  // Description
+  static const String hostDescTitle = 'Create your description';
+  static const String hostDescSubtitle =
+      'What makes your place special? Share more about your place, what it '
+      'offers and what guests can expect.';
+
+  // Price
+  static const String hostPriceTitle = 'Now, set your prices';
+  static const String hostPriceSubtitle =
+      "We've suggested some based on similar listings.";
+  static const String hostPrice1to3 = 'For 1–7 days';
+  static const String hostPrice7 = 'For 7 days+';
+  static const String hostPrice30 = 'For 30 days+';
+  static const String hostPriceErrorEmpty =
+      'Please set a price for each duration.';
+  static const String hostPriceErrorOrder =
+      'Longer stays must cost the same or less per day: '
+      '1–3 days ≥ 7 days+ ≥ 30 days+.';
+
+  // Review
+  static const String hostReviewTitle = 'Review your listing';
+  static const String hostReviewSubtitle =
+      'Almost done! Please review your listing before publishing.';
+  static const String hostReviewPhotos = 'Photos';
+  static const String hostReviewTitleLabel = 'Title';
+  static const String hostReviewDescription = 'Description';
+  static const String hostReviewLocation = 'Location';
+  static const String hostReviewHouseRules = 'House Rules';
+  static const String hostReviewPrice = 'Price';
+  static const String hostReviewDetails = 'Details';
+  static const String hostReviewAdded = 'Added';
+  static const String hostReviewNotSet = 'Not set';
+
+  // Congratulations
+  static const String hostCongratsTitle = 'Congratulations! 🎉';
+  static const String hostCongratsSubtitle = 'Your listing is live now.';
+  static const String hostCongratsBullet1 =
+      'You will start receiving leads & inquiries soon.';
+  static const String hostCongratsBullet2 =
+      'Respond to leads quickly to increase your chances.';
+  static const String hostCongratsBullet3 =
+      'You can manage everything from your dashboard.';
 
   // ── Generic ──────────────────────────────────────────────────────────────────
   static const String comingSoon = 'Coming soon';

@@ -27,6 +27,7 @@ class Listing {
     required this.highlights,
     required this.description,
     this.category = ListingCategory.stay,
+    this.priceTier,
     this.isAvailable = true,
     this.isVerified = true,
   });
@@ -46,6 +47,11 @@ class Listing {
 
   final String description;
   final ListingCategory category;
+
+  /// Indicative price band (1–4 → ₹–₹₹₹₹) for party venues. Null for stays,
+  /// which show an exact per-night price instead.
+  final int? priceTier;
+
   final bool isAvailable;
   final bool isVerified;
 }

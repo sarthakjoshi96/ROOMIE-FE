@@ -6,6 +6,7 @@ import '../models/listing.dart';
 /// Hard-coded sample data used until the backend exists. Keep all mock content
 /// here so screens stay free of literals and the real API can replace just the
 /// repository.
+
 const List<Destination> kMockDestinations = <Destination>[
   Destination(name: 'Goa', stayCount: 2450),
   Destination(name: 'Manali', stayCount: 1320),
@@ -13,7 +14,41 @@ const List<Destination> kMockDestinations = <Destination>[
   Destination(name: 'Pondicherry', stayCount: 640),
 ];
 
+/// Party-venue event categories shown on the home screen.
+const List<String> kPartyCategories = <String>[
+  'Wedding',
+  'Birthday',
+  'Corporate',
+  'Social Events',
+];
+
+// Shared party-venue feature/highlight sets to keep the mock concise.
+const List<Amenity> _venueFeatures = <Amenity>[
+  Amenity(Icons.meeting_room_outlined, 'Indoor'),
+  Amenity(Icons.groups_outlined, '150–500 Guests'),
+  Amenity(Icons.local_parking_outlined, 'Parking'),
+  Amenity(Icons.restaurant_outlined, 'Catering'),
+  Amenity(Icons.ac_unit_outlined, 'AC Hall'),
+];
+
+const List<String> _venueHighlights = <String>[
+  'Elegant Interiors',
+  'Valet Parking',
+  'In-house Catering',
+  'DJ Allowed',
+  'Decorations',
+  'Stage & Lighting',
+  'Bridal Room',
+  'Power Backup',
+  'CCTV Security',
+];
+
+const String _venueDescription =
+    'A luxurious banquet hall with modern amenities, perfect for weddings, '
+    'receptions and corporate events.';
+
 const List<Listing> kMockListings = <Listing>[
+  // ── Stays ──────────────────────────────────────────────────────────────────
   Listing(
     id: 'sea-view-villa',
     title: 'Sea View Villa',
@@ -93,29 +128,77 @@ const List<Listing> kMockListings = <Listing>[
         'Wooden cottage with sweeping mountain views, a cozy fireplace and a '
         'large deck — ideal for a family retreat.',
   ),
+
+  // ── Party venues ─────────────────────────────────────────────────────────────
   Listing(
-    id: 'lakeside-banquet-lawn',
-    title: 'Lakeside Banquet Lawn',
-    location: 'City Palace Road, Udaipur',
-    pricePerNight: 36000,
-    rating: 4.7,
-    reviewCount: 54,
+    id: 'the-grand-palace',
+    title: 'The Grand Palace',
+    location: 'Andheri, Mumbai',
+    pricePerNight: 150000,
+    priceTier: 4,
+    rating: 4.6,
+    reviewCount: 128,
+    category: ListingCategory.party,
+    features: _venueFeatures,
+    highlights: _venueHighlights,
+    description: _venueDescription,
+  ),
+  Listing(
+    id: 'skyline-banquets',
+    title: 'Skyline Banquets',
+    location: 'Borivali, Mumbai',
+    pricePerNight: 95000,
+    priceTier: 3,
+    rating: 4.4,
+    reviewCount: 96,
+    category: ListingCategory.party,
+    features: _venueFeatures,
+    highlights: _venueHighlights,
+    description: _venueDescription,
+  ),
+  Listing(
+    id: 'green-leaf-lawn',
+    title: 'Green Leaf Lawn',
+    location: 'Malad, Mumbai',
+    pricePerNight: 85000,
+    priceTier: 3,
+    rating: 4.3,
+    reviewCount: 88,
     category: ListingCategory.party,
     features: <Amenity>[
-      Amenity(Icons.groups_outlined, '500 Guests'),
-      Amenity(Icons.restaurant_outlined, 'Catering'),
+      Amenity(Icons.grass_outlined, 'Open Lawn'),
+      Amenity(Icons.groups_outlined, '300–800 Guests'),
       Amenity(Icons.local_parking_outlined, 'Valet'),
+      Amenity(Icons.restaurant_outlined, 'Catering'),
       Amenity(Icons.music_note_outlined, 'DJ'),
-      Amenity(Icons.ac_unit_outlined, 'AC Hall'),
     ],
-    highlights: <String>[
-      'Lake view',
-      'In-house catering',
-      'Decor included',
-      'Ample parking',
-    ],
-    description:
-        'Sprawling lakeside lawn for weddings and large celebrations, with '
-        'in-house catering, decor and valet parking.',
+    highlights: _venueHighlights,
+    description: _venueDescription,
+  ),
+  Listing(
+    id: 'regal-celebration',
+    title: 'Regal Celebration',
+    location: 'Chembur, Mumbai',
+    pricePerNight: 110000,
+    priceTier: 3,
+    rating: 4.5,
+    reviewCount: 72,
+    category: ListingCategory.party,
+    features: _venueFeatures,
+    highlights: _venueHighlights,
+    description: _venueDescription,
+  ),
+  Listing(
+    id: 'royal-garden',
+    title: 'Royal Garden',
+    location: 'Ghatkopar, Mumbai',
+    pricePerNight: 70000,
+    priceTier: 2,
+    rating: 4.2,
+    reviewCount: 65,
+    category: ListingCategory.party,
+    features: _venueFeatures,
+    highlights: _venueHighlights,
+    description: _venueDescription,
   ),
 ];

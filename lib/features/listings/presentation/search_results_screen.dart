@@ -8,8 +8,10 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/formatters.dart';
+import '../application/listing_category_provider.dart';
 import '../data/listing_repository.dart';
 import '../models/listing.dart';
+import 'widgets/filter_sheet.dart';
 import 'widgets/property_list_tile.dart';
 
 /// "Available Properties" — search results as a list, with a list/map toggle.
@@ -29,13 +31,12 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
   void _openProperty(Listing listing) =>
       context.push(AppRoutes.property, extra: listing);
 
-  void _comingSoon() => ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text(AppStrings.comingSoon)),
-      );
-
   @override
   Widget build(BuildContext context) {
-    final List<Listing> listings = ref.watch(listingRepositoryProvider).search();
+    final ListingCategory category = ref.watch(listingCategoryProvider);
+    final List<Listing> listings =
+        ref.watch(listingRepositoryProvider).search(category: category);
+    final bool isParty = category == ListingCategory.party;
 
     return Scaffold(
       body: SafeArea(
@@ -61,10 +62,27 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
               ),
             ),
             Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '${listings.length} ${isParty ? AppStrings.venuesAvailableSuffix : AppStrings.staysAvailableSuffix}',
+                  style: AppTextStyles.bodySmall,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppDimensions.spaceXs),
+            Padding(
               padding: AppDimensions.screenPadding,
               child: Row(
                 children: <Widget>[
-                  _FilterButton(onTap: _comingSoon),
+                  _FilterButton(
+                    onTap: () => showListingFilters(
+                      context,
+                      category: category,
+                      placeCount: listings.length,
+                    ),
+                  ),
                   const Spacer(),
                   _ListMapToggle(
                     showMap: _showMap,

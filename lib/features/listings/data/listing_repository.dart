@@ -12,7 +12,15 @@ class ListingRepository {
 
   List<Destination> popularDestinations() => kMockDestinations;
 
+  List<String> partyCategories() => kPartyCategories;
+
   List<Listing> recommended() => kMockListings;
+
+  /// Other listings in the same category as [listing], excluding itself.
+  List<Listing> similarTo(Listing listing) => kMockListings
+      .where((Listing l) =>
+          l.category == listing.category && l.id != listing.id)
+      .toList(growable: false);
 
   /// Results for a search. Filters by category; query/location wiring comes
   /// with the real backend.
@@ -22,6 +30,10 @@ class ListingRepository {
         .where((Listing l) => l.category == category)
         .toList(growable: false);
   }
+
+  /// Saved/shortlisted listings. Local mock for now; backed by the user's
+  /// wishlist once the backend exists.
+  List<Listing> saved() => kMockListings.take(3).toList(growable: false);
 
   Listing? byId(String id) {
     for (final Listing l in kMockListings) {

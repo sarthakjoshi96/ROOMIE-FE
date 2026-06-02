@@ -5,8 +5,10 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/providers/main_tab_provider.dart';
 import '../../home/presentation/home_screen.dart';
+import '../../inbox/presentation/messages_screen.dart';
+import '../../profile/presentation/profile_screen.dart';
 import '../../search/presentation/search_screen.dart';
-import 'widgets/placeholder_tab.dart';
+import '../../wishlist/presentation/saved_properties_screen.dart';
 
 /// App scaffold with persistent bottom navigation. Tab bodies are kept alive
 /// via [IndexedStack]; full-screen pages (results, details) push above it.
@@ -16,15 +18,9 @@ class MainShellScreen extends ConsumerWidget {
   static const List<Widget> _tabs = <Widget>[
     HomeScreen(),
     SearchScreen(),
-    PlaceholderTab(title: AppStrings.navInbox, icon: Icons.mail_outline_rounded),
-    PlaceholderTab(
-      title: AppStrings.navWishlist,
-      icon: Icons.favorite_border_rounded,
-    ),
-    PlaceholderTab(
-      title: AppStrings.navProfile,
-      icon: Icons.person_outline_rounded,
-    ),
+    MessagesScreen(),
+    SavedPropertiesScreen(),
+    ProfileScreen(),
   ];
 
   @override
@@ -53,9 +49,9 @@ class MainShellScreen extends ConsumerWidget {
             label: AppStrings.navSearch,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.mail_outline_rounded),
-            activeIcon: Icon(Icons.mail_rounded),
-            label: AppStrings.navInbox,
+            icon: Icon(Icons.chat_bubble_outline_rounded),
+            activeIcon: Icon(Icons.chat_bubble_rounded),
+            label: AppStrings.navMessages,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite_border_rounded),

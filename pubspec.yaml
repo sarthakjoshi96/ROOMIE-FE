@@ -22,6 +22,9 @@ dependencies:
   # Local persistence (onboarding-seen flag, etc.)
   shared_preferences: ^2.2.3
 
+  # Gallery image picking for host listing photos (web + mobile)
+  image_picker: ^1.1.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
